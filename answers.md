@@ -153,9 +153,9 @@ fun checkAvailability(
 }
 ```
 
-Nu visas ett felmeddelande ifall platsen inte finns istället för att programmet kraschar. Om platsen är tillgänglig så
-blir `bean.result` "Seat is available", och om inte så blir det "Seat is unavailable".
-
+Nu visas felmeddelandet "Seat not found" ifall platsen inte finns, istället för att programmet kraschar. Om platsen
+finns och är tillgänglig blir bean.result "Seat is available", annars "Seat is unavailable". I JPA-implementationen (
+SeatRepository) använder jag också Seat? som returtyp för att kunna hantera platser som inte finns i databasen.
 ---
 
 ## Del 2 – Kotlin och JPA
